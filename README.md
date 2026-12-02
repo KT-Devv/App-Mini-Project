@@ -1,251 +1,107 @@
-# StudySphere 📚
+# StudySphere
 
-A comprehensive study collaboration platform that brings students together for interactive learning experiences. StudySphere combines real-time chat, study sessions, AI assistance, file sharing, and video conferencing to create an immersive educational environment.
+A study collaboration app for university students: group chat rooms, live video study sessions, a shared resource library, personal file storage, friends, and an AI study assistant powered by Claude. Runs on the web and as an Android app.
 
-## 🌟 Features
+## Features
 
-### Core Functionality
-- **Real-time Chat Rooms** - Create and join study groups with instant messaging
-- **Study Sessions** - Schedule and participate in collaborative study sessions
-- **AI Assistant** - Get help with questions using integrated AI powered by Gemini
-- **File Sharing** - Share documents, notes, and resources with your study groups
-- **Video Conferencing** - Connect face-to-face with video calls during study sessions
-- **Resource Hub** - Access shared study materials and educational content
-- **Friends System** - Connect with fellow students and build your study network
-- **Notifications** - Stay updated with real-time notifications for messages and activities
+| Area | What it does |
+| --- | --- |
+| **Chat rooms** | Realtime group chat with file and image sharing, `@mentions` (with notifications), voice-to-text, invite links, friend and email invites. |
+| **Study sessions** | Start a video session now or schedule one. RSVP, live participant counts, share links, host can end the session. Video runs on Jitsi Meet. |
+| **Resources** | Upload and browse notes and past papers by subject, with tags, search and download counts. |
+| **My files** | Private file library. Share files into rooms or ask the assistant about them. |
+| **AI assistant** | Streaming answers from Claude with subject focus, Markdown, and image/PDF/text attachments. Chats are saved on the device. |
+| **Friends & notifications** | Friend requests, live notification bell, global search (`Ctrl/⌘ K`), light/dark/system theme. |
 
-### User Experience
-- **Responsive Design** - Optimized for desktop and mobile devices
-- **Dark/Light Theme** - Customizable interface with theme switching
-- **Mobile App** - Native Android app built with Capacitor
-- **Intuitive Navigation** - Easy-to-use interface with mobile-friendly navigation
-- **Personal Dashboard** - Overview of your study activities and statistics
+## Tech stack
 
-## 🛠️ Tech Stack
+- **React 19**, **TypeScript** (strict), **Vite 8**
+- **Tailwind CSS v4** with accessible components built on **Radix UI**
+- **React Router** for routing, **TanStack Query** for server state, **Zod** + **React Hook Form** for forms
+- **Supabase**: Postgres with row-level security, Auth, Realtime, Storage and Edge Functions
+- **Claude** (`claude-opus-5-5`) via the Anthropic SDK in a Supabase Edge Function
+- **Capacitor 7** for the Android app
+- **Vitest** + Testing Library, **ESLint** (flat config)
 
-### Frontend
-- **React 18** - Modern React with hooks and concurrent features
-- **TypeScript** - Type-safe development
-- **Vite** - Fast build tool and development server
-- **Tailwind CSS** - Utility-first CSS framework
-- **Shadcn/ui** - Beautiful and accessible UI components
-- **Radix UI** - Unstyled, accessible UI primitives
-- **React Router** - Client-side routing
-- **React Query** - Powerful data synchronization for React
-
-### Backend & Database
-- **Supabase** - Open source Firebase alternative
-  - PostgreSQL database
-  - Real-time subscriptions
-  - Authentication
-  - File storage
-  - Edge functions
-
-### Mobile
-- **Capacitor** - Native mobile app development
-- **Android Studio** - Android app development
-
-### AI Integration
-- **Gemini API** - AI-powered assistant for educational support
-- **Transformers.js** - Client-side machine learning
-
-### Development Tools
-- **ESLint** - Code linting
-- **TypeScript** - Type checking
-- **Vitest** - Unit testing
-- **PostCSS** - CSS processing
-
-## 🏗️ Architecture
+## Project layout
 
 ```
-StudySphere/
-├── src/
-│   ├── components/          # Reusable UI components
-│   │   ├── ui/             # Shadcn/ui components
-│   │   ├── home/           # Home page components
-│   │   ├── chat/           # Chat interface components
-│   │   └── video/          # Video conferencing components
-│   ├── pages/              # Page components
-│   ├── hooks/              # Custom React hooks
-│   ├── lib/                # Utility functions and API clients
-│   ├── types/              # TypeScript type definitions
-│   └── integrations/       # External service integrations
-├── supabase/
-│   ├── functions/          # Edge functions
-│   └── migrations/         # Database migrations
-├── android/                # Android app files
-└── public/                 # Static assets
+src/
+  app/            providers, router, theme
+  components/
+    ui/           design-system primitives (button, dialog, tabs, …)
+    layout/       app shell: sidebar, header, mobile bottom nav
+    shared/       file drop zone, tag input
+  features/       one folder per feature: api.ts (queries/mutations) + pages/components
+    auth/ home/ chat/ sessions/ resources/ files/ friends/
+    notifications/ assistant/ profile/ search/
+  lib/            supabase client + generated types, storage, realtime, utils
+supabase/
+  functions/      ai-assistant (Claude), create-profile, voice-to-text
+  migrations/     database schema (see DATABASE_SCHEMA.md)
+android/          Capacitor Android project
 ```
 
-## 🚀 Getting Started
+## Getting started
 
-### Prerequisites
-- Node.js 18+ and npm
-- Supabase account and project
-- Android Studio (for mobile development)
-- Git
+Requires Node.js 20 or newer.
 
-### Installation
-
-1. **Clone the repository**
-   ```bash
-   git clone https://github.com/your-username/studysphere.git
-   cd studysphere
-   ```
-
-2. **Install dependencies**
-   ```bash
-   npm install
-   ```
-
-3. **Environment Setup**
-   Create a `.env.local` file in the root directory:
-   ```env
-   VITE_SUPABASE_URL=your_supabase_project_url
-   VITE_SUPABASE_ANON_KEY=your_supabase_anon_key
-   VITE_HUGGINGFACE_API_KEY=your_huggingface_api_key
-   ```
-
-4. **Database Setup**
-   ```bash
-   # Install Supabase CLI
-   npm install -g supabase
-
-   # Link to your Supabase project
-   supabase link --project-ref your-project-ref
-
-   # Push database migrations
-   supabase db push
-   ```
-
-5. **Start Development Server**
-   ```bash
-   npm run dev
-   ```
-
-6. **Build for Production**
-   ```bash
-   npm run build
-   ```
-
-### Mobile Development
-
-1. **Android Setup**
-   ```bash
-   # Add Android platform
-   npx cap add android
-
-   # Sync changes
-   npx cap sync android
-
-   # Open in Android Studio
-   npx cap open android
-   ```
-
-## 📱 Usage
-
-### For Students
-1. **Sign Up/Login** - Create your account or sign in
-2. **Join Study Groups** - Browse and join chat rooms or create your own
-3. **Participate in Sessions** - Join scheduled study sessions
-4. **Share Resources** - Upload and share study materials
-5. **Use AI Assistant** - Get help with questions and explanations
-6. **Connect with Friends** - Add friends and collaborate
-
-### For Developers
-- **Component Development** - Use the established component patterns
-- **API Integration** - Follow the Supabase integration patterns
-- **State Management** - Use React Query for server state
-- **Styling** - Follow Tailwind CSS and Shadcn/ui conventions
-
-## 🔧 Development
-
-### Available Scripts
 ```bash
-npm run dev          # Start development server
-npm run build        # Build for production
-npm run preview      # Preview production build
-npm run lint         # Run ESLint
-npm run test         # Run tests
+npm install
+cp .env.example .env     # then fill in your Supabase URL and anon/publishable key
+npm run dev              # http://localhost:8080
 ```
 
-### Code Quality
-- **TypeScript** - Strict type checking enabled
-- **ESLint** - Code linting with React and TypeScript rules
-- **Prettier** - Code formatting (via ESLint)
+### Environment
 
-### Database Development
+| Variable | Where it lives | Purpose |
+| --- | --- | --- |
+| `VITE_SUPABASE_URL` | `.env` | Supabase project URL |
+| `VITE_SUPABASE_PUBLISHABLE_KEY` | `.env` | Supabase anon/publishable key (safe in the browser) |
+| `ANTHROPIC_API_KEY` | Supabase secret | Used only by the `ai-assistant` function |
+| `OPENAI_API_KEY` | Supabase secret | Used only by the `voice-to-text` function (Whisper) |
+
+Never put API keys in `.env` with a `VITE_` prefix: Vite bundles those into the app where anyone can read them.
+
+### Database and functions
+
+The schema lives in `supabase/migrations`: a baseline recreated from the August 2025 production backup, then the v2 fixes. To bring the old users and data back instead of starting empty, follow [supabase/RESTORE.md](supabase/RESTORE.md).
+
 ```bash
-# Create new migration
-supabase migration new migration_name
-
-# Generate types from database
-supabase gen types typescript --local > src/integrations/supabase/types.ts
+npx supabase link --project-ref <your-project-ref>
+npx supabase db push                                   # creates the schema, storage bucket and realtime setup
+npx supabase secrets set ANTHROPIC_API_KEY=sk-ant-...
+npx supabase functions deploy ai-assistant
+npx supabase functions deploy create-profile voice-to-text
+npm run db:types                                       # regenerate src/lib/database.types.ts after schema changes
 ```
 
-## 📊 Database Schema
+## Scripts
 
-The application uses PostgreSQL with the following main tables:
+| Command | Description |
+| --- | --- |
+| `npm run dev` | Start the dev server |
+| `npm run build` | Typecheck and build to `dist/` |
+| `npm run preview` | Serve the production build |
+| `npm run typecheck` | TypeScript only |
+| `npm run lint` | ESLint |
+| `npm test` | Unit tests (Vitest) |
+| `npm run android` | Build, sync to Capacitor and open Android Studio |
 
-- **profiles** - User profiles and authentication
-- **chat_rooms** - Study group chat rooms
-- **chat_messages** - Messages within chat rooms
-- **study_sessions** - Scheduled study sessions
-- **session_participants** - Users participating in sessions
-- **resources** - Shared study materials
-- **personal_files** - User's private files
-- **friends** - Friend relationships
-- **notifications** - User notifications
+## Deploying the web app
 
-See [DATABASE_SCHEMA.md](./DATABASE_SCHEMA.md) for detailed schema documentation.
+`npm run build` produces a static site in `dist/`. Host it on any static host (Vercel, Netlify, Cloudflare Pages, Supabase Storage). Configure the host to serve `index.html` for unknown paths so client-side routes such as `/chat/123` work on refresh, and add your site URL to **Supabase → Authentication → URL configuration** so sign-up confirmation and password-reset emails link back correctly.
 
-## 🔐 Authentication
+## Android
 
-StudySphere uses Supabase Authentication with:
-- Email/password authentication
-- Social login options
-- Row Level Security (RLS) policies
-- JWT tokens for API access
+```bash
+npm run android
+```
 
-## 🎨 UI/UX Design
+This builds the web app, copies it into `android/` and opens Android Studio, where you can run on a device or build a signed APK/AAB.
 
-- **Design System** - Consistent design using Shadcn/ui components
-- **Accessibility** - WCAG compliant components
-- **Responsive** - Mobile-first responsive design
-- **Themes** - Light and dark mode support
-- **Animations** - Smooth transitions and micro-interactions
+## Notes
 
-## 🤝 Contributing
-
-1. Fork the repository
-2. Create a feature branch (`git checkout -b feature/amazing-feature`)
-3. Commit your changes (`git commit -m 'Add amazing feature'`)
-4. Push to the branch (`git push origin feature/amazing-feature`)
-5. Open a Pull Request
-
-### Development Guidelines
-- Follow TypeScript best practices
-- Use functional components with hooks
-- Follow the established file structure
-- Write meaningful commit messages
-- Test your changes thoroughly
-
-## 📄 License
-
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
-
-## 🙏 Acknowledgments
-
-- **Supabase** - For the amazing backend-as-a-service platform
-- **Gemini** - For AI model hosting and API
-- **Shadcn/ui** - For beautiful and accessible UI components
-- **Radix UI** - For unstyled, accessible UI primitives
-- **Tailwind CSS** - For utility-first CSS framework
-
-## 📞 Support
-
-For support, email support@studysphere.com or join our Discord community.
-
----
-
-**Made with ❤️ for students, by students**
+- The assistant uses Claude Opus 5.5 with server-side fallbacks enabled, so a request declined by a safety classifier is retried on a fallback model. Messages are capped per request; add per-user rate limiting before a wide launch.
+- Video uses the public `meet.jit.si` server, which limits embedded meetings. The session screen has an **Open in Jitsi** button for longer calls; for production, point `JITSI_DOMAIN` in `LiveSessionPage.tsx` at your own Jitsi server or a hosted provider.
+- Resources uploaded with the old app stored only a placeholder path, so they show as “File unavailable”.

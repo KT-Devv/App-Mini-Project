@@ -1,9 +1,0 @@
-{
-    "compilerOptions": {
-    "lib": ["dom", "esnext"],
-    "strict": true,
-    "types": ["deno"],
-    "noImplicitAny": true,
-    "strictNullChecks": true
-    }
-}

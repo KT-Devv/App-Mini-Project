@@ -106,3 +106,11 @@ app/src/main/assets/capacitor.plugins.json
 app/src/main/res/xml/config.xml
 app/build/intermediates/assets/debug/mergeDebugAssets/native-bridge.js
 node_modules
+
+# Web build and local env
+dist/
+.env
+.env.*
+!.env.example
+*.tsbuildinfo
+.vite/
