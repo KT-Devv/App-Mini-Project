@@ -240,9 +240,8 @@ export function useInvitation(code?: string) {
     queryKey: ['invitation', code],
     enabled: !!code,
     queryFn: async () => {
-      const invite = unwrapMaybe(
-        await supabase.from('chat_room_invitations').select('*').eq('invitation_code', code!).maybeSingle(),
-      );
+      // A security-definer function, so people who aren't members yet can open the link.
+      const invite = unwrapMaybe(await supabase.rpc('get_invitation_by_code', { code: code! }).maybeSingle());
       if (!invite) return null;
       const [room, inviter] = await Promise.all([
         supabase.from('chat_rooms').select('id, name, description').eq('id', invite.room_id).maybeSingle(),

@@ -65,9 +65,11 @@ Never put API keys in `.env` with a `VITE_` prefix: Vite bundles those into the 
 
 ### Database and functions
 
+The schema lives in `supabase/migrations`: a baseline recreated from the August 2025 production backup, then the v2 fixes. To bring the old users and data back instead of starting empty, follow [supabase/RESTORE.md](supabase/RESTORE.md).
+
 ```bash
 npx supabase link --project-ref <your-project-ref>
-npx supabase db push                                   # applies migrations (v2 adds only a function and realtime settings)
+npx supabase db push                                   # creates the schema, storage bucket and realtime setup
 npx supabase secrets set ANTHROPIC_API_KEY=sk-ant-...
 npx supabase functions deploy ai-assistant
 npx supabase functions deploy create-profile voice-to-text

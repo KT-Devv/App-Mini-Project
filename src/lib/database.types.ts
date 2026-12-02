@@ -597,6 +597,10 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      get_invitation_by_code: {
+        Args: { code: string }
+        Returns: Database['public']['Tables']['chat_room_invitations']['Row'][]
+      }
       increment_resource_downloads: {
         Args: { resource_uuid: string }
         Returns: number
